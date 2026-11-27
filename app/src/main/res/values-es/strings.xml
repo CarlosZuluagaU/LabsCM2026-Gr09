@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Reply Lab2</string>
+
+    <!-- Pantallas / navegacion -->
+    <string name="inbox_title">Bandeja de entrada</string>
+    <string name="updates_title">Novedades</string>
+    <string name="detail_title">Mensaje</string>
+    <string name="nav_inbox">Entrada</string>
+    <string name="nav_updates">Novedades</string>
+
+    <!-- Acciones -->
+    <string name="search_hint">Buscar correo</string>
+    <string name="action_sync_now">Sincronizar</string>
+    <string name="action_back">Atras</string>
+    <string name="action_clear">Limpiar</string>
+
+    <!-- Estados -->
+    <string name="no_emails">No hay mensajes para mostrar</string>
+    <string name="no_remote_emails">Aun no se han sincronizado mensajes. Pulsa \"Sincronizar\".</string>
+    <string name="remote_badge">Del servidor</string>
+    <string name="from_label">De: %1$s</string>
+    <string name="last_sync">Ultima sincronizacion: %1$s</string>
+    <string name="never_synced">Sin sincronizar</string>
+    <string name="updates_explanation">Estos mensajes los descarga en segundo plano un Worker desde un servicio REST.</string>
+
+    <!-- Notificaciones -->
+    <string name="notif_channel_name">Sincronizacion de correo</string>
+    <string name="notif_title">Correo nuevo</string>
+    <plurals name="notif_new_emails">
+        <item quantity="one">%d mensaje nuevo recibido</item>
+        <item quantity="other">%d mensajes nuevos recibidos</item>
+    </plurals>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Reply Lab2</string>
+
+    <!-- Pantallas / navegacion -->
+    <string name="inbox_title">Inbox</string>
+    <string name="updates_title">Updates</string>
+    <string name="detail_title">Message</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_updates">Updates</string>
+
+    <!-- Acciones -->
+    <string name="search_hint">Search mail</string>
+    <string name="action_sync_now">Sync now</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear">Clear</string>
+
+    <!-- Estados -->
+    <string name="no_emails">No messages to show</string>
+    <string name="no_remote_emails">No messages have been synced yet. Tap \"Sync now\".</string>
+    <string name="remote_badge">From server</string>
+    <string name="from_label">From: %1$s</string>
+    <string name="last_sync">Last sync: %1$s</string>
+    <string name="never_synced">Never synced</string>
+    <string name="updates_explanation">These messages are fetched in the background by a Worker from a REST service.</string>
+
+    <!-- Notificaciones -->
+    <string name="notif_channel_name">Mail sync</string>
+    <string name="notif_title">New mail</string>
+    <plurals name="notif_new_emails">
+        <item quantity="one">%d new message received</item>
+        <item quantity="other">%d new messages received</item>
+    </plurals>
+</resources>

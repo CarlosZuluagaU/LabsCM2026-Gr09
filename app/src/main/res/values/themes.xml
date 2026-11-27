@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- El tema real (colores claro/oscuro) lo controla Jetpack Compose (Theme.kt).
+         Este tema base solo lo usa el sistema antes de que cargue Compose. -->
+    <style name="Theme.Lab2" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
