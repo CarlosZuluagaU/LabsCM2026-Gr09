@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
@@ -36,6 +38,9 @@ fun UpdatesScreen(
     modifier: Modifier = Modifier
 ) {
     val remote by viewModel.remoteEmails.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    // Cuando el Worker trae correos nuevos, se muestran arriba.
+    LaunchedEffect(remote.firstOrNull()?.id) { listState.animateScrollToItem(0) }
     val lastSync by viewModel.lastSyncMillis.collectAsStateWithLifecycle()
 
     val lastSyncText = lastSync?.let {
@@ -75,7 +80,7 @@ fun UpdatesScreen(
             if (remote.isEmpty()) {
                 EmptyState(stringResource(R.string.no_remote_emails))
             } else {
-                LazyColumn(Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.fillMaxSize(), state = listState) {
                     items(remote, key = { it.id }) { email ->
                         EmailRow(email = email, onClick = { onEmailClick(email.id) })
                     }

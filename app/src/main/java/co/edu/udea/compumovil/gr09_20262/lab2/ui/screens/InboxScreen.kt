@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
@@ -37,6 +39,9 @@ fun InboxScreen(
     modifier: Modifier = Modifier
 ) {
     val emails by viewModel.emails.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    // Cuando el Worker trae correos nuevos, se muestran arriba.
+    LaunchedEffect(emails.firstOrNull()?.id) { listState.animateScrollToItem(0) }
     val query by viewModel.query.collectAsStateWithLifecycle()
 
     Scaffold(
@@ -61,7 +66,7 @@ fun InboxScreen(
             if (emails.isEmpty()) {
                 EmptyState(stringResource(R.string.no_emails))
             } else {
-                LazyColumn(Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.fillMaxSize(), state = listState) {
                     items(emails, key = { it.id }) { email ->
                         EmailRow(
                             email = email,
